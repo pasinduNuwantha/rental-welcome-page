@@ -21,7 +21,7 @@ class DressAPITester:
                     break
         
         self.api_url = f"{self.base_url}/api"
-        self.dresses_url = f"{self.api_url}/dresses"
+        self.dresses_url = f"{self.api_url}/dresses/"
         self.test_results = []
         
         print(f"Testing backend API at: {self.api_url}")
