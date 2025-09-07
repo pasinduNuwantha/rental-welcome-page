@@ -1,8 +1,15 @@
 import React from 'react';
-import { Star, Heart } from 'lucide-react';
+import { Star, Heart, DollarSign } from 'lucide-react';
 
 const DressDescriptionBox = ({ dress, isVisible }) => {
   if (!dress) return null;
+
+  const formatPrice = (price) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(price);
+  };
 
   return (
     <div 
@@ -30,10 +37,35 @@ const DressDescriptionBox = ({ dress, isVisible }) => {
           <span className="text-white/80 text-sm ml-2">(4.9)</span>
         </div>
 
+        {/* Price */}
+        <div className="flex items-center space-x-2">
+          <DollarSign className="w-5 h-5 text-green-400" />
+          <span className="text-white font-semibold text-lg">
+            {formatPrice(dress.pricePerDay)}/day
+          </span>
+        </div>
+
         {/* Description */}
         <p className="text-white/90 text-sm leading-relaxed">
           {dress.description}
         </p>
+        
+        {/* Sizes Available */}
+        {dress.sizeAvailable && dress.sizeAvailable.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-white/80 text-xs font-medium">Available Sizes:</p>
+            <div className="flex flex-wrap gap-1">
+              {dress.sizeAvailable.map((size, index) => (
+                <span 
+                  key={index}
+                  className="px-2 py-1 bg-white/20 rounded text-xs text-white font-medium"
+                >
+                  {size}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
         
         {/* Tags */}
         <div className="flex flex-wrap gap-2">
